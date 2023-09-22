@@ -1,4 +1,4 @@
-import { useAuth, auth, currentUser } from "@clerk/nextjs";
+import { auth, currentUser } from "@clerk/nextjs";
 
 import prismadb from "@/lib/prismadb";
 import { MAX_FREE_COUNTS } from "@/constants";
@@ -44,7 +44,7 @@ export const register = async () => {
 
 
   export const addSubscription = async (transaction_id: string, plan: string, price: string ) => {
-    const { userId } = useAuth();
+    const { userId } = auth();
     const user = await currentUser();
   
     if (!userId || !user) {
