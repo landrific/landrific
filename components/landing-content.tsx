@@ -61,8 +61,7 @@ export const LandingContent = () => {
               <div key={item.avatar} style={avatar}>
           
              
-            <Image src={`/${item.avatar}.jpg`} alt={item.avatar} width={60}
-      height={60} style={avatar} />
+            {item.avatar}
           
         </div>
                 <div>
