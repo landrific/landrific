@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url = env("DATABASE_URL")
+  relationMode = "prisma"
+}
+
+model Users {
+   id        String      @id @default(cuid())
+    userId    String   @unique
+   fullname     String?
+ username     String?
+  email     String?
+   max_usage Int  @default(10)
+  createdAt DateTime @default(now())
+  
+}
+
+model UserApiLimit {
+  id        String      @id @default(cuid())
+  userId    String   @unique
+
+  count     Int      @default(0) 
+  TRIALprompt String?
+  CODEprompt String?
+  IMAGEprompt String?
+ 
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+}
+
+model trial {
+  id        String      @id @default(cuid())
+  
+
+  count     Int      @default(0) 
+  TRIALprompt String?
+  
+ 
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+}
+
+
+model UserSubscription {
+  id        String      @id @default(cuid())
+  userId    String   @unique
+  PayCustomerId       String?   @unique @map(name: "pay_customer_id")
+  PaySubscriptionId   String?   @unique @map(name: "pay_subscription_id")
+ PayPlan String?   @map(name: "pay_plan")
+  PayPriceId          String?   @map(name: "pay_price_id")
+  
+  PayFrom DateTime @default(now())
+  PayTo DateTime @updatedAt
+}
+
+

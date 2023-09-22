@@ -1,0 +1,8 @@
+.visible-style {
+    display: block; /* Display the element */
+  }
+  
+  .hidden-style {
+    display: none; /* Hide the element */
+  }
+  
