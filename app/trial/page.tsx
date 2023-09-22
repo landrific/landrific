@@ -22,6 +22,8 @@ import { Empty } from "@/components/ui/empty";
 import { useProModal } from "@/hooks/use-pro-modal";
 import { useAuth } from "@clerk/nextjs";
 import { formSchema } from "./constants";
+import Image from 'next/image'
+
 
 const ConversationPage = () => {
   const router = useRouter();
@@ -134,10 +136,13 @@ const ConversationPage = () => {
                 )}
               >
                 {message.role === "user" ? 
-                (isSignedIn ? <UserAvatar /> : <img src={"https://www.pngall.com/wp-content/uploads/5/User-Profile-PNG-High-Quality-Image.png"} width={30} />) : <BotAvatar />}
-                <p className="text-sm">
-                  {message.content}
-                </p>
+  (isSignedIn ? <UserAvatar /> : <Image src="https://www.pngall.com/wp-content/uploads/5/User-Profile-PNG-High-Quality-Image.png" width={30}
+  height={30}
+  alt="User" />) : <BotAvatar />}
+<p className="text-sm">
+  {message.content}
+</p>
+
               </div>
             ))}
           </div>
