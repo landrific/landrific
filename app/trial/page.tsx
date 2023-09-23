@@ -136,9 +136,7 @@ const ConversationPage = () => {
                 )}
               >
                 {message.role === "user" ? 
-  (isSignedIn ? <UserAvatar /> : <img src="https://www.pngall.com/wp-content/uploads/5/User-Profile-PNG-High-Quality-Image.png" width={30}
-  height={30}
-   />) : <BotAvatar />}
+  (isSignedIn ? <UserAvatar /> : <Image  alt="user" src="/user.png" height={30} width={30}/>) : <BotAvatar />}
 <p className="text-sm">
   {message.content}
 </p>
