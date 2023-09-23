@@ -83,7 +83,7 @@ const LoginPopup = () => {
 
   const [loading, setLoading] = useState(false);
 
-  const isValidEmail = (value) => {
+  const isValidEmail = (value: string) => {
     // Simple email format validation using regular expression
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(value);
