@@ -1,16 +1,17 @@
 import { UserButton } from "@clerk/nextjs";
 
 import { MobileSidebar } from "@/components/mobile-sidebar2";
-import { getApiLimitCount } from "@/lib/api-limit";
+import { getTRIALLimitCount } from "@/lib/register_users";
 import { checkSubscription } from "@/lib/subscription";
 
 const Navbar = async () => {
-  const apiLimitCount = await getApiLimitCount();
-  const isPro = await checkSubscription();
+  const response = await fetch('https://api.ipify.org?format=json');
+        const data = await response.json();
+        const ip = data.ip;
 
   return ( 
     <div className="flex items-center p-4">
-      <MobileSidebar  isPro={isPro} apiLimitCount={apiLimitCount}/>
+      <MobileSidebar   />
       <div className="flex w-full justify-end">
         <UserButton afterSignOutUrl="/" />
       </div>

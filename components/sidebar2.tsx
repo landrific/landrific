@@ -7,13 +7,20 @@ import { Code, ImageIcon, LayoutDashboard, MessageSquare, Music, Settings, Video
 import { usePathname } from "next/navigation";
 import { useAuth } from "@clerk/nextjs";
 import { cn } from "@/lib/utils";
-import { FreeCounter } from "@/components/free-counter";
+import { FreeCounter2 } from "@/components/free-counter";
 
 const poppins = Montserrat ({ weight: '600', subsets: ['latin'] });
 import "../app/style.css"
 
 
-export const Sidebar2 = () => {
+export const Sidebar2 = ({
+  
+  
+}: {
+ 
+  
+}) => {
+
   const { isSignedIn } = useAuth();
 
   const routes = [
@@ -89,7 +96,7 @@ export const Sidebar2 = () => {
           ))}
         </div>
       </div>
-      
+
     </div>
   );
 };
