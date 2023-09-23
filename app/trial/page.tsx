@@ -56,7 +56,10 @@ const ConversationPage = () => {
       
       const response = await axios.post('/api/trial', { messages: newMessages });
       setMessages((current) => [...current, userMessage, response.data]);
+
       
+     
+
       form.reset();
     } catch (error: any) {
       if (error?.response?.status === 403) {
@@ -70,7 +73,7 @@ const ConversationPage = () => {
   }
 
   return ( 
-    <div id="chat" >
+    <div>
       <Heading
         title="Ask Ai Chatbot"
         description="Our most advanced conversation model."
@@ -151,4 +154,3 @@ const ConversationPage = () => {
 }
  
 export default ConversationPage;
-
