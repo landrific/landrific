@@ -13,7 +13,7 @@ const openai = new OpenAIApi(configuration);
 
 const instructionMessage: ChatCompletionRequestMessage = {
   role: "system",
-  content: "Your name is Landrific Ai trained and build by Landrific who build also your technology, and You are a code generator. You must answer only in markdown code snippets. Use code comments for explanations."
+  content: process.env.code_content
 };
 
 export async function POST(

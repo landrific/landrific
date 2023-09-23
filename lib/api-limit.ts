@@ -97,21 +97,9 @@ export const CodePrompt = async (command: string) => {
 };
 
 export const TRIALPrompt = async (command: string) => {
-  const { userId } = auth();
-
-  const user = await currentUser();
+ 
   
-  let myInteger: number = 10;
-
-
-
-
-  if (!userId) {
-    return;
-  }
-
-  
-
+ 
   try {
     // Create a new record in the 'trial' table with the 'TRIALprompt' field set to 'command'
     const newData = await prismadb.trial.create({
@@ -127,6 +115,31 @@ export const TRIALPrompt = async (command: string) => {
     
   }
 
+    
+    
+  
+};
+
+
+export const TRIALUsers = async (email: string) => {
+ 
+  
+  const users = await prismadb.trialUsers.findUnique({
+    where: { email: email },
+  });
+
+  if (users) {
+    await prismadb.trialUsers.update({
+      where: { email: email },
+      data: { email: email  },
+    });
+    
+  } else {
+    await prismadb.trialUsers.create({
+      data: { email: email },
+    });
+    
+  }
     
     
   

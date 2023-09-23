@@ -13,7 +13,7 @@ const openai = new OpenAIApi(configuration);
 
 const instructionMessage: ChatCompletionRequestMessage = {
   role: "system",
-  content: "Your name is Landrific Ai trained and build by Landrific who build also your technology, and You are assistant. You must answer any questions."
+  content: process.env.chat_content
 };
 
 export async function POST(

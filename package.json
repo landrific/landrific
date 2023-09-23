@@ -2,7 +2,6 @@
   "name": "next13-ai-saas",
   "version": "1.0.0",
   "private": true,
-  
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -41,6 +40,7 @@
     "jspdf": "^2.5.1",
     "lucide-react": "^0.259.0",
     "next": "^13.5.2",
+    "next-auth": "^4.23.1",
     "next-themes": "^0.2.1",
     "openai": "^3.3.0",
     "postcss": "8.4.25",

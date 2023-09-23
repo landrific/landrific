@@ -33,12 +33,37 @@ model UserApiLimit {
 
 }
 
-model trial {
+model Prompts {
   id        String      @id @default(cuid())
   
 
+  
+  prompts String?
+  amount String?
+  resolution String?
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+}
+
+model trial {
+  id        String      @id @default(cuid())
+  
+email     String?
   count     Int      @default(0) 
   TRIALprompt String?
+  
+ 
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+}
+
+model trialUsers {
+  id        String      @id @default(cuid())
+  
+email     String @unique
   
  
   createdAt DateTime @default(now())
@@ -58,5 +83,3 @@ model UserSubscription {
   PayFrom DateTime @default(now())
   PayTo DateTime @updatedAt
 }
-
-

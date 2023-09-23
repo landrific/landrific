@@ -70,7 +70,7 @@ const ConversationPage = () => {
   }
 
   return ( 
-    <div>
+    <div id="chat" hidden>
       <Heading
         title="Ask Ai Chatbot"
         description="Our most advanced conversation model."
