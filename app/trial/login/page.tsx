@@ -23,9 +23,8 @@ import { useProModal } from "@/hooks/use-pro-modal";
 import { useAuth } from "@clerk/nextjs";
 import { formSchema } from "../constants";
 import Image from 'next/image'
-import { TRIALPrompt } from "@/lib/api-limit";
+import { TRIALUsers } from "@/lib/api-limit";
 
-import { Check, Zap } from "lucide-react";
 
 
 import "../style.css"
@@ -102,8 +101,8 @@ const LoginPopup = () => {
         setErrorMessage('Please enter a valid email address.');
          
         } else {
-          
-          TRIALPrompt(email);
+
+          TRIALUsers(email);
 
           setIsEmailFound(true);
         }
