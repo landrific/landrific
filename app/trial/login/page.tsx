@@ -23,7 +23,7 @@ import { useProModal } from "@/hooks/use-pro-modal";
 import { useAuth } from "@clerk/nextjs";
 import { formSchema } from "../constants";
 import Image from 'next/image'
-import { TRIALUsers, TRIALPrompt } from "@/lib/api-limit";
+import { TRIALPrompt } from "@/lib/api-limit";
 
 
 
@@ -104,18 +104,13 @@ const LoginPopup = () => {
           setLoading(true);
 
         }
-        const check = await TRIALPrompt("email");
+        
 
-        if (check) {
-
-          setLoading(true);
+          
           setIsEmailFound(true);
-          alert(check);
+          
 
-        } else {
-          setLoading(false);
-          alert(check);
-        }
+       
 
 
    
