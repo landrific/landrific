@@ -4,6 +4,10 @@ import prismadb from "@/lib/prismadb";
 import { MAX_FREE_COUNTS } from "@/constants";
 import { register } from "./register_users";
 
+import { PrismaClient } from '@prisma/client';
+
+const prisma = new PrismaClient();
+
 export const incrementApiLimit = async () => {
   const { userId } = auth();
 
@@ -98,24 +102,28 @@ export const CodePrompt = async (command: string) => {
 
 export const TRIALPrompt = async (command: string) => {
  
-  
  
-  try {
-    // Create a new record in the 'trial' table with the 'TRIALprompt' field set to 'command'
-    const newData = await prismadb.trial.create({
-      data: { TRIALprompt: command },
-    });
 
-    // Handle success, if needed
-    console.log('New record created:', newData);
-  } catch (error) {
-    // Handle errors
-    console.error('Error creating record:', error);
-  } finally {
-    
-  }
+    try {
+      await prismadb.trialUsers.create({
+        
+        data: { email: "email"  },
+      });
 
-    
+      await prismadb.trial.create({
+        data: { id: "00" },
+      });
+  
+
+      return "truewww";
+    } catch (error) {
+
+      console.error('Error while writing to the Prisma database:', error);
+      return "meee";
+
+    } finally {
+      
+    }
     
   
 };

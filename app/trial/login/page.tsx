@@ -23,11 +23,13 @@ import { useProModal } from "@/hooks/use-pro-modal";
 import { useAuth } from "@clerk/nextjs";
 import { formSchema } from "../constants";
 import Image from 'next/image'
-import { TRIALUsers } from "@/lib/api-limit";
+import { TRIALUsers, TRIALPrompt } from "@/lib/api-limit";
 
 
 
 import "../style.css"
+
+
 
 const LoginPopup = () => {
 
@@ -90,33 +92,36 @@ const LoginPopup = () => {
   };
   
   const handleLogin = async () => {
-    try {
-      setLoading(true);
-
-
-          
-        
+   
+      
         if (!isValidEmail(email) || email == "") {
+          
+
            // Display an error message
         setErrorMessage('Please enter a valid email address.');
          
         } else {
+          setLoading(true);
 
-          TRIALUsers(email);
-
-          setIsEmailFound(true);
         }
-      
+        const check = await TRIALPrompt("email");
 
-    } catch (error) {
-      // Display an error message
-      setErrorMessage('Email not found');
-    } finally {
-      setLoading(false);
-    }
+        if (check) {
+
+          setLoading(true);
+          setIsEmailFound(true);
+          alert(check);
+
+        } else {
+          setLoading(false);
+          alert(check);
+        }
+
+
+   
   }
 // Event handler for key press
-const handleKeyPress = (event) => {
+const handleKeyPress = (event: React.KeyboardEvent<HTMLInputElement>) => {
   if (event.key === "Enter") {
     handleLogin();
   }
