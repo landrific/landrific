@@ -24,8 +24,8 @@ export const LandingHero = () => {
               strings: [
                 "Chatbot.",
                 "Photo Generation.",
-                "Blog Writing.",
-                "Mail Writing."
+                "Video/Audio Generation.",
+                "Coding Assistant."
               ],
               autoStart: true,
               loop: true,
@@ -44,7 +44,7 @@ export const LandingHero = () => {
         </Link>
       </div>
       <div className="text-zinc-400 text-xs md:text-sm font-normal">
-        No credit card required.
+        No Sign Up or Credit Card required.
       </div>
     </div>
   );

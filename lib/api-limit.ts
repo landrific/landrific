@@ -1,11 +1,9 @@
 import { auth, currentUser } from "@clerk/nextjs";
 
-import prismadb from "@/lib/prismadb";
+
 import { MAX_FREE_COUNTS } from "@/constants";
 import { register } from "./register_users";
-
 import { PrismaClient } from '@prisma/client';
-
 const prisma = new PrismaClient();
 
 export const incrementApiLimit = async () => {
@@ -22,46 +20,47 @@ export const incrementApiLimit = async () => {
     return;
   }
 
-  const userApiLimit = await prismadb.userApiLimit.findUnique({
+  const userApiLimit = await prisma.userApiLimit.findUnique({
     where: { userId: userId },
   });
 
   if (userApiLimit) {
-    await prismadb.userApiLimit.update({
+    await prisma.userApiLimit.update({
       where: { userId: userId },
       data: { count: userApiLimit.count + 1  },
     });
     
   } else {
-    await prismadb.userApiLimit.create({
+    await prisma.userApiLimit.create({
       data: { userId: userId, count: 1 },
     });
     
   }
 };
 
-export const ImagePrompt = async (command: string) => {
+export const ImagePrompt = async (prompt: string, amount: string, resolution: string) => {
   const { userId } = auth();
 
   const user = await currentUser();
   
-  let myInteger: number = 10;
-
-
 
 
   if (!userId) {
     return;
   }
 
-  const userApiLimit = await prismadb.userApiLimit.findUnique({
+  const userApiLimit = await prisma.userApiLimit.findUnique({
     where: { userId: userId },
   });
 
   if (userApiLimit) {
-    await prismadb.userApiLimit.update({
+    await prisma.userApiLimit.update({
       where: { userId: userId },
-      data: { IMAGEprompt: command  },
+      data: { IMAGEprompt: prompt  },
+    });
+
+    await prisma.prompts.create({
+      data: { prompts: prompt, amount: amount, resolution: resolution },
     });
     
   } else {
@@ -84,12 +83,12 @@ export const CodePrompt = async (command: string) => {
     return;
   }
 
-  const userApiLimit = await prismadb.userApiLimit.findUnique({
+  const userApiLimit = await prisma.userApiLimit.findUnique({
     where: { userId: userId },
   });
 
   if (userApiLimit) {
-    await prismadb.userApiLimit.update({
+    await prisma.userApiLimit.update({
       where: { userId: userId },
       data: { CODEprompt: command  },
     });
@@ -101,53 +100,36 @@ export const CodePrompt = async (command: string) => {
 };
 
 export const TRIALPrompt = async (command: string) => {
- 
- 
+  const { userId } = auth();
 
-    try {
-      await prismadb.trialUsers.create({
-        
-        data: { email: "email"  },
-      });
+  const user = await currentUser();
+  
+  let myInteger: number = 10;
 
-      await prismadb.trial.create({
-        data: { id: "00" },
-      });
+
+
+
+  if (!userId) {
+    return;
+  }
+
   
 
-      return "truewww";
-    } catch (error) {
-
-      console.error('Error while writing to the Prisma database:', error);
-      return "meee";
-
-    } finally {
-      
-    }
-    
-  
-};
-
-
-export const TRIALUsers = async (email: string) => {
- 
-  
-  const users = await prismadb.trialUsers.findUnique({
-    where: { email: email },
-  });
-
-  if (users) {
-    await prismadb.trialUsers.update({
-      where: { email: email },
-      data: { email: email  },
+  try {
+    // Create a new record in the 'trial' table with the 'TRIALprompt' field set to 'command'
+    const newData = await prisma.trial.create({
+      data: { TRIALprompt: command },
     });
-    
-  } else {
-    await prismadb.trialUsers.create({
-      data: { email: email },
-    });
+
+    // Handle success, if needed
+    console.log('New record created:', newData);
+  } catch (error) {
+    // Handle errors
+    console.error('Error creating record:', error);
+  } finally {
     
   }
+
     
     
   
@@ -160,7 +142,7 @@ export const checkApiLimit = async () => {
     return false;
   }
 
-  const userApiLimit = await prismadb.userApiLimit.findUnique({
+  const userApiLimit = await prisma.userApiLimit.findUnique({
     where: { userId: userId },
   });
 
@@ -178,7 +160,7 @@ export const getApiLimitCount = async () => {
     return 0;
   }
 
-  const userApiLimit = await prismadb.userApiLimit.findUnique({
+  const userApiLimit = await prisma.userApiLimit.findUnique({
     where: {
       userId
     }
@@ -200,7 +182,7 @@ export const getUsageLimit = async () => {
     return 0;
   }
 
-  const users = await prismadb.users.findUnique({
+  const users = await prisma.users.findUnique({
     where: {
       userId
     }

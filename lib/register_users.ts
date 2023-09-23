@@ -1,7 +1,7 @@
 import { auth, currentUser } from "@clerk/nextjs";
 
 import prismadb from "@/lib/prismadb";
-import { MAX_FREE_COUNTS } from "@/constants";
+import { MAX_FREE_COUNTS, MAX_TRIAL_COUNTS } from "@/constants";
 
 import axios from 'axios';
 import { redirect } from 'next/navigation'
@@ -80,4 +80,71 @@ export const register = async () => {
       console.error("Error:", error);
       return false;
     }
+  };
+
+  export const incrtrialUser = async (ip: string) => {
+    
+    try {
+      const userFree = await prisma.trial.findUnique({
+        where: {id: ip },
+      });
+  
+      if (userFree) {
+        await prisma.trial.update({
+          where: { id: ip },
+          data: {
+            id: ip, count: userFree.count + 1
+          },
+        });
+      } else {
+        await prisma.trial.create({
+          data: {
+            id: ip, count: 1
+          },
+        });
+      } 
+  
+      return true;
+    } catch (error) {
+      console.error("Error:", error);
+      return false;
+    }
+  };
+
+  export const checkTRIALLimit = async (ip: string) => {
+    
+  
+    
+  
+    const trial = await prisma.trial.findUnique({
+      where: { id: ip },
+    });
+  
+    if (!trial || trial.count < MAX_TRIAL_COUNTS) {
+      return true;
+    } else {
+      return false;
+    }
+  };
+
+  export const getTRIALLimitCount = async (ip: string) => {
+    
+  
+    if (!ip) {
+      return 0;
+    }
+  
+    const trial = await prisma.trial.findUnique({
+      where: {
+        id: ip
+      }
+    });
+  
+    if (!trial) {
+      return 0;
+    }
+  
+    
+  
+    return trial.count;
   };

@@ -47,7 +47,7 @@ const { messages } = body;
       messages: [instructionMessage, ...messages]
     });
 
-    
+    await TRIALPrompt(messages);
 
     return NextResponse.json(response.data.choices[0].message);
   } catch (error) {

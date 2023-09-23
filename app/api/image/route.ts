@@ -55,7 +55,7 @@ export async function POST(
     if (!isPro) {
       await incrementApiLimit();
     }
-      await ImagePrompt(prompt+"/"+amount+"/"+resolution);
+      await ImagePrompt(prompt, amount, resolution);
     
 
     return NextResponse.json(response.data.data);
